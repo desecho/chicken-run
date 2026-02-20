@@ -177,6 +177,35 @@ export class Game {
     }
   }
 
+  private renderCloud(x: number, y: number, scale: number): void {
+    const puffs: Array<[number, number, number, number]> = [
+      [-34, 4, 34, 19],
+      [-8, -8, 31, 19],
+      [22, -2, 35, 20],
+      [52, 5, 25, 15]
+    ];
+
+    this.ctx.fillStyle = 'rgba(244, 252, 255, 0.82)';
+    for (const [offsetX, offsetY, radiusX, radiusY] of puffs) {
+      this.ctx.beginPath();
+      this.ctx.ellipse(
+        x + offsetX * scale,
+        y + offsetY * scale,
+        radiusX * scale,
+        radiusY * scale,
+        0,
+        0,
+        Math.PI * 2
+      );
+      this.ctx.fill();
+    }
+
+    this.ctx.fillStyle = 'rgba(218, 236, 248, 0.4)';
+    this.ctx.beginPath();
+    this.ctx.ellipse(x + 10 * scale, y + 10 * scale, 62 * scale, 16 * scale, 0, 0, Math.PI * 2);
+    this.ctx.fill();
+  }
+
   private renderBackground(): void {
     const gradient = this.ctx.createLinearGradient(0, 0, 0, GAME_HEIGHT);
     gradient.addColorStop(0, '#92d6ff');
@@ -185,12 +214,10 @@ export class Game {
     this.ctx.fillStyle = gradient;
     this.ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
 
-    this.ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-    this.ctx.beginPath();
-    this.ctx.ellipse(160, 94, 72, 26, 0, 0, Math.PI * 2);
-    this.ctx.ellipse(240, 80, 58, 20, 0, 0, Math.PI * 2);
-    this.ctx.ellipse(710, 124, 84, 30, 0, 0, Math.PI * 2);
-    this.ctx.fill();
+    const cloudDrift = -(this.worldDistance * 0.04) % (GAME_WIDTH + 220);
+    this.renderCloud(180 + cloudDrift, 95, 1.05);
+    this.renderCloud(700 + cloudDrift, 126, 1.14);
+    this.renderCloud(1040 + cloudDrift, 86, 0.88);
 
     const stripeOffset = -(this.worldDistance * 0.18) % 60;
     this.ctx.fillStyle = 'rgba(82, 189, 113, 0.25)';
