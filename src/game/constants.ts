@@ -13,7 +13,6 @@ export const JUMP_VELOCITY = -760;
 
 export const START_SPEED = 280;
 export const SPEED_ACCEL = 14;
-export const MAX_SPEED = 760;
 
 export const SCORE_RATE = 100;
 

@@ -3,7 +3,6 @@ import {
   GAME_HEIGHT,
   GAME_WIDTH,
   GROUND_Y,
-  MAX_SPEED,
   START_SPEED
 } from './constants';
 import { Chicken } from './entities/chicken';
@@ -109,7 +108,6 @@ export class Game {
     }
 
     this.speed = nextSpeed(this.speed, dt);
-    this.speed = Math.min(this.speed, MAX_SPEED);
 
     this.score = nextScore(this.score, dt, this.state);
     this.worldDistance += this.speed * dt;

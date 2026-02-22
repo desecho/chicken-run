@@ -9,7 +9,7 @@ The chicken runs automatically, jumps over procedurally generated fences, gains 
 - Endless runner gameplay loop
 - Chicken jump physics (single jump)
 - Procedural fence generation with speed-scaled spacing
-- Gradual speed increase with max-speed cap
+- Gradual speed increase over time
 - Score increases while running
 - Best score persisted via `localStorage`
 - Game states: Menu, Running, Paused, Game Over
@@ -91,7 +91,7 @@ If you deploy at a different path, update `base` in `vite.config.ts`.
 Key balancing constants live in `src/game/constants.ts`:
 
 - Gravity / jump velocity
-- Start speed / acceleration / max speed
+- Start speed / acceleration
 - Obstacle size options and spawn spacing behavior
 
 Adjust these values to tune difficulty and pacing.
